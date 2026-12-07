@@ -11,7 +11,8 @@ public class ServicoRepository {
 
     public List<Servico> buscarTodos() throws SQLException {
         ArrayList<Servico> servicos = new ArrayList<>();
-        String sql = "SELECT * FROM servicos";
+        String sql = "SELECT * FROM servicos " +
+                "ORDER BY id ASC;";
         try (Connection conexao = ConexaoPostgreSQL.conectar();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
